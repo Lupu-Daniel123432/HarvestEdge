@@ -1,0 +1,92 @@
+.acta-section {
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+}
+
+/* --- Content --- */
+
+.acta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+}
+
+.acta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50px;
+  padding: 9px 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: white;
+}
+
+.acta-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f5c030;
+  flex-shrink: 0;
+}
+
+.acta-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.acta-desc {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.78;
+  margin: 0;
+}
+
+.acta-btn {
+  background: #6DC731;
+  color: #0c1f0c;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 36px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 8px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.acta-btn:hover {
+  background: #5aaa28;
+  transform: translateY(-2px);
+}
+
+/* --- Mobile --- */
+
+@media (max-width: 768px) {
+  .acta-section {
+    padding: 88px 0;
+  }
+
+  .acta-inner {
+    padding: 0 24px;
+  }
+}

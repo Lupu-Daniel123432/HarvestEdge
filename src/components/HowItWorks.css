@@ -1,0 +1,213 @@
+.hiw {
+  background: #f7f7f4;
+  padding: 100px 0;
+}
+
+.hiw-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+/* --- Header --- */
+
+.hiw-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.hiw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #e5e5e2;
+  border-radius: 50px;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+}
+
+.hiw-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f5c030;
+  flex-shrink: 0;
+}
+
+.hiw-heading {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.25;
+}
+
+.hiw-sub {
+  font-size: 0.95rem;
+  color: #6b6b6b;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 420px;
+  text-align: center;
+}
+
+/* --- Steps container --- */
+
+.steps-container {
+  display: flex;
+  gap: 14px;
+  height: 380px;
+}
+
+/* --- Individual card --- */
+
+.step-card {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  background: white;
+  border: 1px solid #e5e5e2;
+  transition: flex 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.3s ease;
+}
+
+.step-card.active {
+  flex: 2.8;
+  border-color: transparent;
+}
+
+/* Step label badge */
+.step-label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 50px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #444;
+  white-space: nowrap;
+}
+
+/* Background image — hidden on inactive, visible on active */
+.card-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease 0.12s;
+  z-index: 1;
+}
+
+.step-card.active .card-bg-image {
+  opacity: 1;
+}
+
+/* Bottom content area */
+.card-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 20px 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 130px;
+  overflow: hidden;
+  border-top: 1px solid transparent;
+  transition: background 0.35s ease,
+              border-color 0.35s ease,
+              backdrop-filter 0.35s ease,
+              height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-card.active .card-bottom {
+  height: 158px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top-color: rgba(255, 255, 255, 0.5);
+}
+
+.card-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.card-desc {
+  font-size: 0.83rem;
+  color: #4a4a4a;
+  line-height: 1.62;
+  margin: 0;
+}
+
+/* --- Tablet --- */
+
+@media (max-width: 1024px) {
+  .hiw-container {
+    padding: 0 32px;
+  }
+
+  .steps-container {
+    height: 340px;
+  }
+}
+
+/* --- Mobile --- */
+
+@media (max-width: 768px) {
+  .hiw {
+    padding: 64px 0;
+  }
+
+  .hiw-container {
+    padding: 0 20px;
+    gap: 36px;
+  }
+
+  .steps-container {
+    flex-direction: column;
+    height: auto;
+    gap: 10px;
+  }
+
+  .step-card {
+    flex: none;
+    height: 170px;
+    border-radius: 14px;
+    transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.3s ease;
+  }
+
+  .step-card.active {
+    flex: none;
+    height: 340px;
+  }
+
+  .step-card.active .card-bottom {
+    height: auto;
+  }
+}

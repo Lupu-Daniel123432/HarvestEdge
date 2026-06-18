@@ -1,0 +1,135 @@
+.mission-values {
+  background: #f7f7f4;
+  padding: 100px 0;
+}
+
+.mv-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* --- Header --- */
+
+.mv-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.mv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #eeede8;
+  border-radius: 50px;
+  padding: 9px 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+}
+
+.mv-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f5c030;
+  flex-shrink: 0;
+}
+
+.mv-title {
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.15;
+}
+
+/* --- Cards --- */
+
+.mv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.mv-card {
+  background: white;
+  border: 1px solid #e8e8e5;
+  border-radius: 20px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mv-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.09);
+}
+
+.mv-icon {
+  width: 52px;
+  height: 52px;
+  background: #f0fae6;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mv-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.mv-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.mv-card-desc {
+  font-size: 0.9rem;
+  color: #5a5a5a;
+  line-height: 1.78;
+  margin: 0;
+}
+
+/* --- Tablet --- */
+
+@media (max-width: 1024px) {
+  .mv-inner {
+    padding: 0 32px;
+  }
+}
+
+/* --- Mobile --- */
+
+@media (max-width: 768px) {
+  .mission-values {
+    padding: 72px 0;
+  }
+
+  .mv-inner {
+    padding: 0 20px;
+  }
+
+  .mv-header {
+    margin-bottom: 48px;
+  }
+
+  .mv-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}

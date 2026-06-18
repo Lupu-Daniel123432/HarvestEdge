@@ -1,0 +1,227 @@
+.about-pg-hero {
+  position: relative;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 80px;
+}
+
+.about-pg-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.52);
+}
+
+/* --- Content grid --- */
+
+.about-pg-content {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 48px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* --- Left --- */
+
+.about-pg-left {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.about-pg-text {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-pg-title {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 800;
+  color: white;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.about-pg-subtitle {
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  line-height: 1.35;
+}
+
+.about-pg-desc {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* --- Photo cards --- */
+
+.about-pg-photos {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ap-card {
+  width: 180px;
+  height: 260px;
+  border-radius: 14px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.4s ease;
+}
+
+.ap-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Resting positions */
+.ap-card--1 { transform: rotate(-3deg) translateY(16px);  z-index: 1; }
+.ap-card--2 { transform: rotate(0deg)  translateY(0px);   z-index: 2; margin-left: -24px; }
+.ap-card--3 { transform: rotate(3deg)  translateY(10px);  z-index: 1; margin-left: -24px; }
+
+/* Active: fiecare card se ridică cu 30px față de poziția sa de repaus */
+.ap-card--1.active { transform: rotate(-3deg) translateY(-14px); z-index: 5; box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+.ap-card--2.active { transform: rotate(0deg)  translateY(-30px); z-index: 5; box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+.ap-card--3.active { transform: rotate(3deg)  translateY(-20px); z-index: 5; box-shadow: 0 16px 40px rgba(0,0,0,0.5); }
+
+/* --- Right --- */
+
+.about-pg-right {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.ap-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 50px;
+  padding: 9px 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+}
+
+.ap-tag--outline {
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  color: white;
+  align-self: flex-end;
+}
+
+.ap-tag--outline .ap-dot {
+  background: #f5c030;
+}
+
+.ap-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f5c030;
+  flex-shrink: 0;
+}
+
+.ap-card-text {
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.ap-card-text p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.9rem;
+  line-height: 1.78;
+  margin: 0;
+}
+
+/* --- Tablet --- */
+
+@media (max-width: 1024px) {
+  .about-pg-content {
+    padding: 0 32px;
+    gap: 40px;
+  }
+
+  .ap-card {
+    width: 150px;
+    height: 220px;
+  }
+
+  .ap-card--2 { margin-left: -20px; }
+  .ap-card--3 { margin-left: -20px; }
+}
+
+/* --- Mobile --- */
+
+@media (max-width: 768px) {
+  .about-pg-hero {
+    padding: 100px 0 60px;
+    overflow-x: hidden;
+  }
+
+  .about-pg-content {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+    gap: 40px;
+  }
+
+  /* Fix 1: text centrat */
+  .about-pg-text {
+    text-align: center;
+    align-items: center;
+  }
+
+  /* Fix 2: carduri mai mici ca sa nu depaseasca ecranul */
+  .ap-card {
+    width: 110px;
+    height: 165px;
+  }
+
+  .ap-card--2 { margin-left: -18px; }
+  .ap-card--3 { margin-left: -18px; }
+
+  .about-pg-right {
+    width: 100%;
+  }
+
+  .ap-card-text {
+    padding: 20px;
+  }
+}
+
+/* Ecrane foarte mici (sub 380px) */
+@media (max-width: 380px) {
+  .ap-card {
+    width: 95px;
+    height: 145px;
+  }
+
+  .ap-card--2 { margin-left: -14px; }
+  .ap-card--3 { margin-left: -14px; }
+}
